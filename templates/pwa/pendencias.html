@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Pendências offline - BoletimFácil{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h1 class="h4 mb-0">Pendências offline</h1>
+      <div class="text-muted">Itens aguardando sincronização quando a internet voltar.</div>
+    </div>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'dashboard' %}">Voltar</a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="d-flex gap-2 mb-3">
+        <button id="sync-now" class="btn btn-primary" type="button">Sincronizar agora</button>
+        <button id="clear-queue" class="btn btn-outline-danger" type="button">Limpar pendências</button>
+      </div>
+
+      <div id="pending-empty" class="text-muted" style="display: none;">Nenhuma pendência.</div>
+
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Aluno</th>
+              <th>Detalhes</th>
+              <th>Data</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="pending-list"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

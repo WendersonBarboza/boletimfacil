@@ -1,0 +1,282 @@
+body { background: #f7f7f9; }
+.card { border-radius: 0.75rem; }
+
+.logo-badge {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.16rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 10px 25px rgba(16, 24, 40, 0.10);
+  overflow: hidden;
+}
+
+.logo-badge-lg {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.85rem;
+  padding: 0.22rem;
+}
+
+.site-logo,
+.auth-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-text {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.logo-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 10px 25px rgba(16, 24, 40, 0.10);
+  border-radius: 0.85rem;
+  overflow: hidden;
+}
+
+.logo-frame-nav {
+  height: 3rem;
+  width: 13.5rem;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+}
+
+.navbar-logo {
+  height: 100%;
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.logo-frame-auth {
+  width: 18rem;
+  height: 4.25rem;
+  max-width: 100%;
+  padding: 0;
+}
+
+.auth-logo-full {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 576px) {
+  .logo-frame-nav { width: 11.25rem; height: 2.7rem; }
+  .logo-frame-auth { width: 100%; height: 3.8rem; }
+}
+
+.auth-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 700px at 50% 0%, rgba(255,255,255,0.75), rgba(255,255,255,0) 55%),
+    radial-gradient(900px 500px at 20% 30%, rgba(147, 197, 253, 0.35), rgba(147, 197, 253, 0) 60%),
+    radial-gradient(900px 500px at 80% 35%, rgba(196, 181, 253, 0.25), rgba(196, 181, 253, 0) 60%),
+    linear-gradient(180deg, #9ec9ff 0%, #cfe5ff 35%, #f8fbff 100%);
+}
+
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 3rem 0;
+}
+
+.auth-brand-panel {
+  border-radius: 1rem;
+  padding: 2rem;
+  color: #fff;
+  background: radial-gradient(900px 600px at 10% 10%, rgba(255,255,255,0.22), rgba(255,255,255,0) 60%),
+    linear-gradient(135deg, #2563eb 0%, #7c3aed 45%, #06b6d4 100%);
+  box-shadow: 0 18px 50px rgba(16, 24, 40, 0.20);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.auth-brand {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.auth-subtitle {
+  margin-top: 0.75rem;
+  opacity: 0.85;
+  font-size: 1.05rem;
+}
+
+.auth-brand-footer {
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+.auth-card {
+  border: 0;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 45px rgba(16, 24, 40, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.auth-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.auth-logo-mark {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 45%, #06b6d4 100%);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.22);
+}
+
+.auth-logo-text {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 1.35rem;
+}
+
+.auth-card .input-group-text {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #64748b;
+}
+
+.auth-card .form-control {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.auth-card .form-control:focus {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 0 0 0.25rem rgba(37, 99, 235, 0.15);
+}
+
+.btn-orange {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #f59e0b;
+  --bs-btn-border-color: #f59e0b;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #f97316;
+  --bs-btn-hover-border-color: #f97316;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #ea580c;
+  --bs-btn-active-border-color: #ea580c;
+}
+
+.auth-link {
+  color: #64748b;
+  text-decoration: none;
+}
+
+.auth-link:hover {
+  color: #334155;
+  text-decoration: underline;
+}
+
+.dashboard-hero {
+  border-radius: 1rem;
+  padding: 1.25rem;
+  color: #0f172a;
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(37, 99, 235, 0.10), rgba(37, 99, 235, 0) 60%),
+    radial-gradient(1200px 600px at 90% 30%, rgba(124, 58, 237, 0.08), rgba(124, 58, 237, 0) 60%),
+    #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 10px 25px rgba(16, 24, 40, 0.10);
+}
+
+.card-hover {
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(16, 24, 40, 0.12);
+}
+
+.stat-card {
+  position: relative;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  overflow: hidden;
+}
+
+.stat-card .card-body {
+  padding: 1.1rem;
+}
+
+.stat-soft { --accent: #2563eb; }
+.stat-soft-purple { --accent: #7c3aed; }
+.stat-soft-teal { --accent: #0ea5e9; }
+.stat-soft-orange { --accent: #f97316; }
+.stat-soft-blue { --accent: #2563eb; }
+
+.stat-soft::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.25rem;
+  background: var(--accent);
+}
+
+.stat-soft .text-uppercase {
+  color: #64748b;
+}
+
+.stat-soft .icon-badge {
+  color: var(--accent);
+  background: rgba(2, 6, 23, 0.04);
+  border-color: rgba(2, 6, 23, 0.06);
+  backdrop-filter: none;
+}
+
+.icon-badge {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(6px);
+}
+
+.turma-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  display: inline-block;
+}
+
+@media (min-width: 992px) {
+  .dashboard-hero { padding: 1.75rem; }
+}

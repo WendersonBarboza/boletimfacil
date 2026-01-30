@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block title %}Boletim - {{ aluno.nome }}{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h1 class="h4 mb-0">Boletim</h1>
+      <div class="text-muted">{{ aluno.nome }} · Turma {{ turma.nome }}</div>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary btn-sm" href="{% url 'alunos_detalhe' pk=aluno.id %}">Voltar</a>
+      {% if is_pro %}
+        <a class="btn btn-primary btn-sm" href="{% url 'boletim_pdf' aluno_id=aluno.id %}">Gerar PDF</a>
+      {% else %}
+        <a class="btn btn-primary btn-sm disabled" href="#" tabindex="-1" aria-disabled="true">Gerar PDF</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if not is_pro %}
+    <div class="alert alert-info">Alguns recursos do boletim (PDF e observações) estão disponíveis apenas no Plano Pro.</div>
+  {% endif %}
+
+  <div class="card shadow-sm mb-3">
+    <div class="card-body">
+      <h2 class="h6">Notas</h2>
+      {% if grade_rows %}
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead>
+              <tr>
+                <th>Disciplina</th>
+                <th class="text-center" style="width: 90px;">B1</th>
+                <th class="text-center" style="width: 90px;">B2</th>
+                <th class="text-center" style="width: 90px;">B3</th>
+                <th class="text-center" style="width: 90px;">B4</th>
+                <th class="text-end" style="width: 90px;">Média</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in grade_rows %}
+                <tr>
+                  <td>{{ row.disciplina }}</td>
+                  <td class="text-center">
+                    {% if row.b1 is not None %}
+                      <div class="fw-semibold">{{ row.b1.valor }}</div>
+                      <div class="d-flex gap-2 justify-content-center">
+                        <a class="btn btn-link btn-sm p-0" href="{% url 'notas_editar' pk=row.b1.id %}">Editar</a>
+                        <a class="btn btn-link btn-sm p-0 text-danger" href="{% url 'notas_excluir' pk=row.b1.id %}">Excluir</a>
+                      </div>
+                    {% else %}
+                      -
+                    {% endif %}
+                  </td>
+                  <td class="text-center">
+                    {% if row.b2 is not None %}
+                      <div class="fw-semibold">{{ row.b2.valor }}</div>
+                      <div class="d-flex gap-2 justify-content-center">
+                        <a class="btn btn-link btn-sm p-0" href="{% url 'notas_editar' pk=row.b2.id %}">Editar</a>
+                        <a class="btn btn-link btn-sm p-0 text-danger" href="{% url 'notas_excluir' pk=row.b2.id %}">Excluir</a>
+                      </div>
+                    {% else %}
+                      -
+                    {% endif %}
+                  </td>
+                  <td class="text-center">
+                    {% if row.b3 is not None %}
+                      <div class="fw-semibold">{{ row.b3.valor }}</div>
+                      <div class="d-flex gap-2 justify-content-center">
+                        <a class="btn btn-link btn-sm p-0" href="{% url 'notas_editar' pk=row.b3.id %}">Editar</a>
+                        <a class="btn btn-link btn-sm p-0 text-danger" href="{% url 'notas_excluir' pk=row.b3.id %}">Excluir</a>
+                      </div>
+                    {% else %}
+                      -
+                    {% endif %}
+                  </td>
+                  <td class="text-center">
+                    {% if row.b4 is not None %}
+                      <div class="fw-semibold">{{ row.b4.valor }}</div>
+                      <div class="d-flex gap-2 justify-content-center">
+                        <a class="btn btn-link btn-sm p-0" href="{% url 'notas_editar' pk=row.b4.id %}">Editar</a>
+                        <a class="btn btn-link btn-sm p-0 text-danger" href="{% url 'notas_excluir' pk=row.b4.id %}">Excluir</a>
+                      </div>
+                    {% else %}
+                      -
+                    {% endif %}
+                  </td>
+                  <td class="text-end">{% if row.media is not None %}{{ row.media }}{% else %}-{% endif %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted mb-0">Nenhuma nota lançada.</p>
+      {% endif %}
+
+      <hr />
+
+      <h2 class="h6">Médias</h2>
+      {% if medias_por_disciplina %}
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Disciplina</th>
+                <th class="text-end">Média</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in medias_por_disciplina %}
+                <tr>
+                  <td>{{ item.disciplina }}</td>
+                  <td class="text-end">{{ item.media|floatformat:2 }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted mb-0">Sem médias ainda.</p>
+      {% endif %}
+
+      <div class="text-end">
+        <strong>Média geral:</strong>
+        {% if media_geral %}{{ media_geral }}{% else %}-{% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="h6">Observações</h2>
+      {% if is_pro %}
+        {% if observacoes %}
+          <div class="list-group">
+            {% for obs in observacoes %}
+              <div class="list-group-item">
+                <small class="text-muted">{{ obs.criado_em|date:'d/m/Y H:i' }}</small>
+                <div style="white-space: pre-wrap;">{{ obs.texto }}</div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-muted mb-0">Sem observações.</p>
+        {% endif %}
+      {% else %}
+        <p class="text-muted mb-0">Disponível no Plano Pro.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

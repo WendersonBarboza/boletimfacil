@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - BoletimFácil{% endblock %}
+
+{% block content %}
+  <section class="dashboard-hero mb-4">
+    <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+      <div>
+        <h1 class="display-6 fw-semibold mb-1">Bem-vindo, {{ user.nome|default:user.email }}!</h1>
+        <div class="opacity-75">Organize turmas, notas e boletins com rapidez e clareza.</div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" href="{% url 'turmas_nova' %}">Nova turma</a>
+
+        <div class="dropdown">
+          <button class="btn btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" {% if not turmas %}disabled{% endif %}>
+            Novo aluno
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            {% for turma in turmas %}
+              <li><a class="dropdown-item" href="{% url 'alunos_novo' turma_id=turma.id %}">{{ turma.nome }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <a class="btn btn-outline-secondary" href="{% url 'turmas_listar' %}">Ver turmas</a>
+      </div>
+    </div>
+
+    {% if user.plan != 'PRO' %}
+      <div class="alert alert-light border-0 shadow-sm mt-3 mb-0">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+          <div>
+            Você está no <strong>{{ user.get_plan_display }}</strong>. Libere <strong>PDF</strong>, <strong>observações</strong> e <strong>modo offline</strong> com o <strong>Plano Pro</strong>.
+          </div>
+          <a class="btn btn-primary" href="{% url 'plano' %}">Ver plano Pro</a>
+        </div>
+      </div>
+    {% endif %}
+  </section>
+
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="card stat-card stat-soft stat-soft-purple card-hover">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-uppercase small opacity-75">Minhas turmas</div>
+              <div class="display-6 fw-semibold mb-0">{{ turmas_count|default:0 }}</div>
+            </div>
+            <div class="icon-badge">T</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="card stat-card stat-soft stat-soft-teal card-hover">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-uppercase small opacity-75">Total de alunos</div>
+              <div class="display-6 fw-semibold mb-0">{{ alunos_count|default:0 }}</div>
+            </div>
+            <div class="icon-badge">A</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="card stat-card stat-soft stat-soft-orange card-hover">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-uppercase small opacity-75">Média geral</div>
+              <div class="display-6 fw-semibold mb-0">
+                {% if media_geral %}{{ media_geral|floatformat:1 }}{% else %}—{% endif %}
+              </div>
+            </div>
+            <div class="icon-badge">M</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="card stat-card stat-soft stat-soft-blue card-hover">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-uppercase small opacity-75">Anotações recentes</div>
+              <div class="display-6 fw-semibold mb-0">
+                {% if user.plan == 'PRO' %}{{ observacoes_recentes_count|default:0 }}{% else %}Pro{% endif %}
+              </div>
+            </div>
+            <div class="icon-badge">O</div>
+          </div>
+          {% if user.plan != 'PRO' %}
+            <div class="small opacity-75 mt-2">Ative o Pro para usar observações.</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-lg-7">
+      <div class="card shadow-sm card-hover">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <h2 class="h6 mb-0">Minhas turmas</h2>
+            <a class="btn btn-sm btn-outline-primary" href="{% url 'turmas_listar' %}">Abrir lista</a>
+          </div>
+
+          {% if turmas %}
+            <div class="list-group list-group-flush">
+              {% for turma in turmas %}
+                <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3" href="{% url 'turmas_detalhe' pk=turma.id %}">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="turma-dot"></span>
+                    <span class="fw-semibold">{{ turma.nome }}</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="badge text-bg-light">{{ turma.alunos_count }} aluno(s)</span>
+                    <span class="text-muted">Ver</span>
+                  </div>
+                </a>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="text-muted">
+              Você ainda não cadastrou nenhuma turma.
+              <a href="{% url 'turmas_nova' %}">Criar agora</a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <div class="card shadow-sm card-hover">
+        <div class="card-body">
+          <h2 class="h6 mb-2">Últimas anotações</h2>
+
+          {% if user.plan != 'PRO' %}
+            <div class="text-muted">
+              Observações e registro de anotações são recursos do <strong>Plano Pro</strong>.
+              <a href="{% url 'plano' %}">Ativar agora</a>
+            </div>
+          {% else %}
+            {% if observacoes_recentes %}
+              <div class="list-group list-group-flush">
+                {% for obs in observacoes_recentes %}
+                  <a class="list-group-item list-group-item-action py-3" href="{% url 'alunos_detalhe' pk=obs.aluno.id %}">
+                    <div class="d-flex justify-content-between">
+                      <div class="fw-semibold">{{ obs.aluno.nome }}</div>
+                      <div class="text-muted small">{{ obs.criado_em|date:"d/m/Y" }}</div>
+                    </div>
+                    <div class="text-muted small text-truncate">{{ obs.texto }}</div>
+                  </a>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="text-muted">Nenhuma observação registrada ainda.</div>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} - BoletimFácil{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h1 class="h4 mb-0">{{ titulo }}</h1>
+      <div class="text-muted">Aluno: <strong>{{ aluno.nome }}</strong></div>
+    </div>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'alunos_detalhe' pk=aluno.id %}">Voltar</a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="mb-3">
+          <label class="form-label">Disciplina</label>
+          {{ form.disciplina }}
+          {{ form.disciplina.errors }}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Bimestre</label>
+          {{ form.bimestre }}
+          {{ form.bimestre.errors }}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Nota</label>
+          {{ form.valor }}
+          {{ form.valor.errors }}
+        </div>
+
+        <button class="btn btn-primary" type="submit">Salvar</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

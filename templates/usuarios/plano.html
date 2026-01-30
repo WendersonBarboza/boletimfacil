@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Meu plano - BoletimFácil{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h4 mb-0">Meu plano</h1>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'dashboard' %}">Voltar</a>
+  </div>
+
+  <div class="card shadow-sm mb-3">
+    <div class="card-body">
+      <p class="mb-2"><strong>Plano atual:</strong> <span class="badge text-bg-dark">{{ user.get_plan_display }}</span></p>
+      <p class="text-muted mb-0">Você pode mudar de plano a qualquer momento.</p>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm h-100 {% if user.plan == 'BASICO' %}border-primary{% endif %}">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <h2 class="h6 mb-0">Plano Básico</h2>
+            {% if user.plan == 'BASICO' %}
+              <span class="badge text-bg-primary">Atual</span>
+            {% endif %}
+          </div>
+          <p class="text-muted mt-2">Ideal para uso online.</p>
+
+          <ul class="mb-0">
+            <li>Turmas</li>
+            <li>Alunos</li>
+            <li>Notas</li>
+            <li>Cálculo de médias</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm h-100 border-primary">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <h2 class="h6 mb-0">Plano Pro</h2>
+            {% if user.plan == 'PRO' %}
+              <span class="badge text-bg-primary">Atual</span>
+            {% else %}
+              <span class="badge text-bg-warning">Recomendado</span>
+            {% endif %}
+          </div>
+          <p class="text-muted mt-2">Recursos avançados para ganhar tempo.</p>
+          <ul>
+            <li>Offline inteligente</li>
+            <li>Observações completas (histórico)</li>
+            <li>Boletim em PDF</li>
+            <li>Tela de pendências e sincronização</li>
+          </ul>
+
+          {% if user.plan == 'PRO' %}
+            <button class="btn btn-primary" disabled>Você já está no Pro</button>
+            <form method="post" action="{% url 'plano_ativar_basico' %}" class="mt-2" onsubmit="return confirm('Tem certeza que deseja voltar para o Plano Básico?');">
+              {% csrf_token %}
+              <button class="btn btn-outline-danger" type="submit">Cancelar Pro (voltar ao Básico)</button>
+            </form>
+          {% else %}
+            <form method="post" action="{% url 'plano_ativar_pro' %}">
+              {% csrf_token %}
+              <button class="btn btn-primary" type="submit">Ativar Pro</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

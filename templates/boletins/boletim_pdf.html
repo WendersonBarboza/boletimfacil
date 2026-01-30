@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page { size: A4; margin: 22mm 16mm; }
+      body { font-family: Helvetica, Arial, sans-serif; font-size: 12px; }
+      h1 { font-size: 18px; margin: 0 0 2px 0; }
+      h2 { font-size: 13px; margin: 14px 0 6px 0; }
+      .muted { color: #666; }
+      .header { border: 1px solid #333; padding: 10px; }
+      .header-row { width: 100%; }
+      .header-left { width: 70%; vertical-align: top; }
+      .header-right { width: 30%; vertical-align: top; text-align: right; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { border: 1px solid #ccc; padding: 6px; }
+      th { background: #f2f2f2; }
+      .right { text-align: right; }
+      .center { text-align: center; }
+      .no-border { border: 0; }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <table class="header-row">
+        <tr>
+          <td class="header-left no-border">
+            <h1>Boletim Escolar</h1>
+            <div class="muted">
+              Aluno: <strong>{{ aluno.nome }}</strong><br />
+              Turma: <strong>{{ turma.nome }}</strong>
+            </div>
+          </td>
+          <td class="header-right no-border">
+            <div class="muted">Gerado em</div>
+            <div><strong>{% now 'd/m/Y H:i' %}</strong></div>
+            <div style="margin-top: 6px;" class="muted">Professor</div>
+            <div><strong>{{ professor.nome|default:professor.email }}</strong></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <h2>Notas e médias</h2>
+    {% if grade_rows %}
+      <table>
+        <thead>
+          <tr>
+            <th>Disciplina</th>
+            <th class="center" style="width: 70px;">B1</th>
+            <th class="center" style="width: 70px;">B2</th>
+            <th class="center" style="width: 70px;">B3</th>
+            <th class="center" style="width: 70px;">B4</th>
+            <th class="right" style="width: 80px;">Média</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in grade_rows %}
+            <tr>
+              <td>{{ row.disciplina }}</td>
+              <td class="center">{% if row.b1 is not None %}{{ row.b1.valor }}{% else %}-{% endif %}</td>
+              <td class="center">{% if row.b2 is not None %}{{ row.b2.valor }}{% else %}-{% endif %}</td>
+              <td class="center">{% if row.b3 is not None %}{{ row.b3.valor }}{% else %}-{% endif %}</td>
+              <td class="center">{% if row.b4 is not None %}{{ row.b4.valor }}{% else %}-{% endif %}</td>
+              <td class="right">{% if row.media is not None %}{{ row.media }}{% else %}-{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="right" style="margin-top: 8px;">
+        <strong>Média geral (todas as notas):</strong>
+        {% if media_geral %}{{ media_geral }}{% else %}-{% endif %}
+        <span class="muted">&nbsp;|&nbsp;</span>
+        <strong>Média geral (médias por disciplina):</strong>
+        {% if media_geral_por_disciplinas %}{{ media_geral_por_disciplinas }}{% else %}-{% endif %}
+      </div>
+    {% else %}
+      <div class="muted">Nenhuma nota lançada.</div>
+    {% endif %}
+
+    <h2>Observações</h2>
+    {% if observacoes %}
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 140px;">Data</th>
+            <th>Texto</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for obs in observacoes %}
+            <tr>
+              <td>{{ obs.criado_em|date:'d/m/Y H:i' }}</td>
+              <td>{{ obs.texto|linebreaksbr }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="muted">Sem observações.</div>
+    {% endif %}
+  </body>
+</html>

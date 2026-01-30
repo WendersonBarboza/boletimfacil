@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Criar conta - BoletimFácil{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block body_attrs %}class="auth-page"{% endblock %}
+
+{% block main %}
+  <main class="auth-shell">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+          <div class="auth-card card">
+            <div class="card-body p-4 p-md-5">
+              <div class="text-center mb-4">
+                <div class="logo-frame logo-frame-auth mx-auto">
+                  <img class="auth-logo-full" src="{% static 'img/logo.png' %}" alt="BoletimFácil" />
+                </div>
+                <div class="h5 mt-3 mb-0">Crie sua conta</div>
+              </div>
+
+              {% if messages %}
+                {% for message in messages %}
+                  <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+
+              <form method="post">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+
+                <div class="mb-3">
+                  <label class="form-label">Email</label>
+                  {{ form.email }}
+                  {{ form.email.errors }}
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Nome (opcional)</label>
+                  {{ form.nome }}
+                  {{ form.nome.errors }}
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Senha</label>
+                  {{ form.password1 }}
+                  {{ form.password1.errors }}
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Confirmar senha</label>
+                  {{ form.password2 }}
+                  {{ form.password2.errors }}
+                </div>
+
+                <button class="btn btn-primary w-100" type="submit">Criar conta</button>
+              </form>
+
+              <div class="mt-3 text-center">
+                <span class="text-muted">Já tem conta?</span>
+                <a class="ms-1" href="{% url 'login' %}">Entrar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+{% endblock %}

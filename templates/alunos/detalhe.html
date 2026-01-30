@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ object.nome }} - BoletimFácil{% endblock %}
+
+{% block body_attrs %}data-aluno-id="{{ object.id }}"{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h1 class="h4 mb-0">{{ object.nome }}</h1>
+      <div class="text-muted">Turma: <a href="{% url 'turmas_detalhe' pk=object.turma_id %}">{{ object.turma.nome }}</a></div>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary btn-sm" href="{% url 'turmas_detalhe' pk=object.turma_id %}">Voltar</a>
+      <a class="btn btn-outline-primary btn-sm" href="{% url 'boletim_ver' aluno_id=object.id %}">Ver boletim</a>
+      <a class="btn btn-outline-secondary btn-sm" href="{% url 'alunos_editar' pk=object.id %}">Editar</a>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="h6">Notas</h2>
+
+          <form method="post" class="row g-2 align-items-end">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="salvar_nota" />
+
+            {% if nota_form.non_field_errors %}
+              <div class="col-12">
+                <div class="alert alert-danger mb-0">{{ nota_form.non_field_errors }}</div>
+              </div>
+            {% endif %}
+
+            <div class="col-12 col-md-5">
+              <label class="form-label">Disciplina</label>
+              {{ nota_form.disciplina }}
+              {{ nota_form.disciplina.errors }}
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label">Bimestre</label>
+              {{ nota_form.bimestre }}
+              {{ nota_form.bimestre.errors }}
+            </div>
+            <div class="col-6 col-md-2">
+              <label class="form-label">Nota</label>
+              {{ nota_form.valor }}
+              {{ nota_form.valor.errors }}
+            </div>
+            <div class="col-12 col-md-2">
+              <button class="btn btn-primary w-100" type="submit">Salvar</button>
+            </div>
+          </form>
+
+          <hr />
+
+          {% if grade_rows %}
+            <div class="table-responsive">
+              <table class="table table-sm align-middle">
+                <thead>
+                  <tr>
+                    <th>Disciplina</th>
+                    <th class="text-center" style="width: 90px;">B1</th>
+                    <th class="text-center" style="width: 90px;">B2</th>
+                    <th class="text-center" style="width: 90px;">B3</th>
+                    <th class="text-center" style="width: 90px;">B4</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for row in grade_rows %}
+                    <tr>
+                      <td>{{ row.disciplina }}</td>
+                      <td class="text-center">
+                        {% if row.b1 %}
+                          <div class="fw-semibold">{{ row.b1.valor }}</div>
+                          <div class="d-flex gap-2 justify-content-center">
+                            <a class="btn btn-link btn-sm p-0" href="{% url 'notas_editar' pk=row.b1.id %}">Editar</a>
+                            <a class="btn btn-link btn-sm p-0 text-danger" href="{% url 'notas_excluir' pk=row.b1.id %}">Excluir</a>
+                          </div>
+                        {% else %}
+                          -
+                        {% endif %}
+                      </td>
+                      <td class="text-center">
+                        {% if row.b2 %}
+                          <div class="fw-semibold">{{ row.b2.valor }}</div>
+                          <div class="d-flex gap-2 justify-content-center">
+                            <a class="btn btn-link btn-sm p-0" href="{% url 'notas_editar' pk=row.b2.id %}">Editar</a>
+                            <a class="btn btn-link btn-sm p-0 text-danger" href="{% url 'notas_excluir' pk=row.b2.id %}">Excluir</a>
+                          </div>
+                        {% else %}
+                          -
+                        {% endif %}
+                      </td>
+                      <td class="text-center">
+                        {% if row.b3 %}
+                          <div class="fw-semibold">{{ row.b3.valor }}</div>
+                          <div class="d-flex gap-2 justify-content-center">
+                            <a class="btn btn-link btn-sm p-0" href="{% url 'notas_editar' pk=row.b3.id %}">Editar</a>
+                            <a class="btn btn-link btn-sm p-0 text-danger" href="{% url 'notas_excluir' pk=row.b3.id %}">Excluir</a>
+                          </div>
+                        {% else %}
+                          -
+                        {% endif %}
+                      </td>
+                      <td class="text-center">
+                        {% if row.b4 %}
+                          <div class="fw-semibold">{{ row.b4.valor }}</div>
+                          <div class="d-flex gap-2 justify-content-center">
+                            <a class="btn btn-link btn-sm p-0" href="{% url 'notas_editar' pk=row.b4.id %}">Editar</a>
+                            <a class="btn btn-link btn-sm p-0 text-danger" href="{% url 'notas_excluir' pk=row.b4.id %}">Excluir</a>
+                          </div>
+                        {% else %}
+                          -
+                        {% endif %}
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mt-3">
+              <h3 class="h6">Médias</h3>
+              {% if medias_por_disciplina %}
+                <div class="table-responsive">
+                  <table class="table table-sm">
+                    <thead>
+                      <tr>
+                        <th>Disciplina</th>
+                        <th class="text-end">Média</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for item in medias_por_disciplina %}
+                        <tr>
+                          <td>{{ item.disciplina }}</td>
+                          <td class="text-end">{{ item.media|floatformat:2 }}</td>
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              {% endif %}
+              <div class="text-end">
+                <strong>Média geral:</strong>
+                {% if media_geral %}{{ media_geral }}{% else %}-{% endif %}
+              </div>
+            </div>
+          {% else %}
+            <p class="text-muted mb-0">Nenhuma nota lançada ainda.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="h6">Observações</h2>
+
+          {% if is_pro %}
+            <form method="post" class="mb-3">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="salvar_observacao" />
+
+              {% if observacao_form.non_field_errors %}
+                <div class="alert alert-danger">{{ observacao_form.non_field_errors }}</div>
+              {% endif %}
+
+              <div class="mb-2">
+                {{ observacao_form.texto }}
+                {{ observacao_form.texto.errors }}
+              </div>
+              <button class="btn btn-outline-primary" type="submit">Salvar observação</button>
+            </form>
+
+            {% if observacoes %}
+              <div class="list-group">
+                {% for obs in observacoes %}
+                  <div class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                      <small class="text-muted">{{ obs.criado_em|date:'d/m/Y H:i' }}</small>
+                      <a class="btn btn-link btn-sm" href="{% url 'observacoes_editar' pk=obs.id %}">Editar</a>
+                    </div>
+                    <div style="white-space: pre-wrap;">{{ obs.texto }}</div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <p class="text-muted mb-0">Sem observações ainda.</p>
+            {% endif %}
+          {% else %}
+            <p class="text-muted mb-2">Disponível no Plano Pro.</p>
+            <a class="btn btn-outline-primary btn-sm" href="{% url 'plano' %}">Ver planos</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir aluno - BoletimFácil{% endblock %}
+
+{% block content %}
+  <h1 class="h4">Excluir aluno</h1>
+  <div class="alert alert-warning">Tem certeza que deseja excluir o aluno <strong>{{ object.nome }}</strong>?</div>
+
+  <form method="post">
+    {% csrf_token %}
+    <a class="btn btn-outline-secondary" href="{% url 'turmas_detalhe' pk=object.turma_id %}">Cancelar</a>
+    <button class="btn btn-danger" type="submit">Excluir</button>
+  </form>
+{% endblock %}

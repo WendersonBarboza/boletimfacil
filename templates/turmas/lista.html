@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Turmas - BoletimFácil{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h4 mb-0">Turmas</h1>
+    <a class="btn btn-primary btn-sm" href="{% url 'turmas_nova' %}">Nova turma</a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      {% if turmas %}
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead>
+              <tr>
+                <th>Turma</th>
+                <th class="text-end">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for turma in turmas %}
+                <tr>
+                  <td>
+                    <a href="{% url 'turmas_detalhe' pk=turma.id %}">{{ turma.nome }}</a>
+                    <div class="text-muted small">{{ turma.alunos.count }} aluno(s)</div>
+                  </td>
+                  <td class="text-end">
+                    <a class="btn btn-outline-secondary btn-sm" href="{% url 'turmas_editar' pk=turma.id %}">Editar</a>
+                    <a class="btn btn-outline-danger btn-sm" href="{% url 'turmas_excluir' pk=turma.id %}">Excluir</a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted mb-0">Você ainda não cadastrou nenhuma turma.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
